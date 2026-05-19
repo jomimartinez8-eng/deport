@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre mí</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            /* Nota: Asegúrate de que R.jpg esté en la misma carpeta */
+            background: url('R.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        header {
+            background: rgba(44, 123, 229, 0.8);
+            color: white;
+            padding: 25px;
+        }
+
+        .contenido {
+            background: rgba(255, 255, 255, 0.9);
+            width: 70%;
+            margin: auto;
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+            color: black;
+        }
+
+        img {
+            width: 300px;
+            border-radius: 10px;
+            margin: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        img:hover {
+            transform: scale(1.05);
+            box-shadow: 0px 0px 15px rgba(44, 123, 229, 0.5);
+        }
+
+        a {
+            text-decoration: none;
+            color: white;
+            background: #2c7be5;
+            padding: 10px 15px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        a:hover {
+            background: #1a5bbf;
+        }
+
+        /* Cuadro de información mejorado */
+        #info {
+            display: none; /* Inicia oculto */
+            background: #fdfdfd;
+            width: 80%;
+            margin: 20px auto;
+            padding: 20px;
+            border-left: 5px solid #2c7be5;
+            border-radius: 10px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+            font-size: 18px;
+            position: relative;
+            animation: fadeIn 0.5s; /* Efecto de entrada */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-cerrar {
+            display: block;
+            margin-top: 10px;
+            color: #ff4d4d;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+    </style>
+
+    <script>
+        // Esta es la función de JavaScript que controla la lógica
+        function mostrarInfo(texto) {
+            const cuadro = document.getElementById("info");
+            
+            // Insertamos el texto que recibimos y un botón para cerrar
+            cuadro.innerHTML = texto + '<span class="btn-cerrar" onclick="cerrarInfo()">[ Cerrar X ]</span>';
+            
+            // Hacemos visible el cuadro
+            cuadro.style.display = "block";
+        }
+
+        function cerrarInfo() {
+            document.getElementById("info").style.display = "none";
+        }
+    </script>
+
+</head>
+
+<body>
+
+<header>
+    <h1>SOBRE MÍ</h1>
+</header>
+
+<div class="contenido">
+
+    <a href="deportes.html">Ir a la página anterior</a><br><br>
+
+    <h2>Mis deportes</h2>
+    
+    <!-- JavaScript se activa al hacer 'onclick' -->
+    <img src="arc.jpg" alt="Arquería" onclick="mostrarInfo('Me gusta practicar deportes porque me mantienen activo, saludable y feliz.')">
+
+    <p>
+        Soy un estudiante de preparatoria que todos los días asisto a clases para aprender cosas nuevas.
+    </p>
+
+    <h2>Basquetbol</h2>
+
+    <img src="23.jpg" alt="Basquetbol" onclick="mostrarInfo('El basquetbol es uno de mis deportes favoritos. Me gusta jugar con mis amigos y encestar.')">
+
+    <p>
+        En la preparatoria estudio materias como matemáticas, informática, etc.
+    </p>
+
+    <p>
+        También realizo tareas, trabajos en equipo y proyectos escolares.
+    </p>
+
+    <!-- Aquí es donde JavaScript inyectará el contenido -->
+    <div id="info"></div>
+
+</div>
+
+</body>
+</html>

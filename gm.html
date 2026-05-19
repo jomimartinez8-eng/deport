@@ -1,0 +1,113 @@
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: url('lo.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+  background-color: #111;
+}
+
+/* ENCABEZADO */
+header {
+  background: linear-gradient(90deg, rgba(44,123,229,0.85), rgba(0,168,255,0.85));
+  text-align: center;
+  padding: 50px 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 40px;
+  letter-spacing: 2px;
+}
+
+/* MENÚ */
+nav {
+  background: rgba(20, 20, 20, 0.9);
+  text-align: center;
+  padding: 15px;
+  position: sticky;
+  top: 0;
+}
+
+nav a {
+  color: white;
+  margin: 0 20px;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+  position: relative;
+  transition: 0.3s;
+}
+
+/* EFECTO SUBRAYADO ANIMADO */
+nav a::after {
+  content: "";
+  width: 0%;
+  height: 2px;
+  background: #00a8ff;
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  transition: 0.3s;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+nav a:hover {
+  color: #00a8ff;
+}
+
+/* SECCIONES */
+section {
+  background: rgba(255, 255, 255, 0.9);
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 900px;
+  color: #222;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.5);
+  transition: transform 0.3s;
+}
+
+section:hover {
+  transform: translateY(-5px);
+}
+
+h2 {
+  color: #2c7be5;
+}
+
+/* IMÁGENES */
+img {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 10px;
+  margin-top: 15px;
+  transition: transform 0.3s;
+}
+
+img:hover {
+  transform: scale(1.05);
+}
+
+/* PIE DE PÁGINA */
+footer {
+  background: rgba(20, 20, 20, 0.95);
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+/* OVERLAY */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: -1;
+}

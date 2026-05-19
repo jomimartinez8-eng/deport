@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sobre mí</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:0;
+    text-align:center;
+    background:url('R.jpg') no-repeat center center fixed;
+    background-size:cover;
+}
+
+header{
+    background:rgba(44,123,229,0.8);
+    color:white;
+    padding:25px;
+}
+
+.contenido{
+    background:rgba(255,255,255,0.9);
+    width:70%;
+    margin:auto;
+    margin-top:30px;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0px 4px 10px rgba(0,0,0,0.3);
+    color:black;
+}
+
+img{
+    width:300px;
+    border-radius:10px;
+    margin:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+img:hover{
+    transform:scale(1.05);
+}
+
+a{
+    text-decoration:none;
+    color:white;
+    background:#2c7be5;
+    padding:10px 15px;
+    border-radius:5px;
+}
+
+a:hover{
+    background:#1a5bbf;
+}
+
+/* Cuadro de información */
+#info{
+    display:none;
+    background:#ffffff;
+    width:60%;
+    margin:auto;
+    margin-top:20px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0px 4px 10px rgba(0,0,0,0.4);
+    font-size:18px;
+}
+</style>
+
+<script>
+function mostrarInfo(texto){
+    document.getElementById("info").style.display="block";
+    document.getElementById("info").innerHTML=texto;
+}
+</script>
+
+</head>
+
+<body>
+
+<header>
+<h1>SOBRE MI</h1>
+</header>
+
+<div class="contenido">
+
+<a href="deportes.html">Ir a la página anterior</a><br><br>
+
+<h2>Mis deportes</h2>
+
+<img src="arc.jpg" onclick="mostrarInfo('Me gusta practicar deportes porque me mantienen activo, saludable y feliz.')">
+
+<p>
+Soy un estudiante de preparatoria que todos los días asisto a clases
+para aprender cosas nuevas.
+</p>
+
+<h2>Basquetbol</h2>
+
+<img src="23.jpg" onclick="mostrarInfo('El basquetbol es uno de mis deportes favoritos. Me gusta jugar con mis amigos y encestar.')">
+
+<p>
+En la preparatoria estudio materias como matemáticas, informática, etc.
+</p>
+
+<p>
+También realizo tareas, trabajos en equipo y proyectos escolares.
+</p>
+
+<!-- Información al hacer clic -->
+<div id="info"></div>
+
+</div>
+
+</body>
+</html>

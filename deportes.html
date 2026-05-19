@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEPORTES</title>
+  <style>
+      body {
+          font-family: Arial, sans-serif;
+          margin: 0;
+          padding: 0;
+          min-height: 100vh;
+          
+          /* --- CONFIGURACIÓN DEL FONDO ANIMADO --- */
+          /* Usamos 120% de tamaño para que la imagen sobresalga un poco y permita el movimiento sin dejar huecos */
+          background: url('lo.jpg') no-repeat center center fixed;
+          background-size: 120% 120%; 
+          background-color: #111; /* Color de respaldo */
+          
+          /* Animación: se mueve de lado a lado en 20 segundos */
+          animation: movimientoFondo 20s ease-in-out infinite alternate;
+          color: #fff;
+          overflow-x: hidden; /* Evita que aparezca barra de scroll horizontal por el movimiento */
+      }
+
+      /* Definición del movimiento del fondo */
+      @keyframes movimientoFondo {
+          0% { background-position: 0% 50%; }
+          100% { background-position: 100% 50%; }
+      }
+
+    header {
+      background: linear-gradient(90deg, rgba(44, 123, 229, 0.8), rgba(0, 168, 255, 0.8));
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+    }
+
+    nav {
+      background: rgba(34, 34, 34, 0.85);
+      text-align: center;
+      padding: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 25px;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #00a8ff;
+    }
+
+    section {
+      background: rgba(255, 255, 255, 0.85); /* Un poco más de opacidad para leer mejor */
+      margin: 30px auto;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      max-width: 900px;
+      text-align: center;
+      color: #222;
+    }
+
+    footer {
+      background: rgba(34, 34, 34, 0.9);
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+
+    /* Filtro oscuro para que el texto resalte más sobre la imagen */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.4); 
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Página de deportes</h1>
+  </header>
+
+  <nav>
+    <a href="sobre mi.html">MI DEPORTES</a>
+    <a href="de.html">DEPORTES</a>
+    <a href="entrenamiento.html">ENTRENAMIENTO</a>
+    <a href="logros.html">LOGROS</a>
+  </nav>
+
+  <!-- Añadí una sección de ejemplo para que veas cómo resalta el contenido -->
+  <section>
+      <h2>Bienvenido a la sección de Deportes</h2>
+      <p>Selecciona una opción del menú para comenzar.</p>
+  </section>
+
+</body>
+</html>

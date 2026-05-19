@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>entrenamiento</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            /* Fondo con patrón animado */
+            background: url('https://www.transparenttextures.com/patterns/cubes.png'), #e0e7f5;
+            background-size: 400px;
+            animation: moverFondo 20s linear infinite;
+        }
+
+        @keyframes moverFondo {
+            from { background-position: 0 0; }
+            to { background-position: 400px 400px; }
+        }
+
+        header {
+            background: #2c7be5;
+            color: white;
+            padding: 20px;
+        }
+
+        .contenido {
+            background: rgba(255, 255, 255, 0.9);
+            width: 70%;
+            margin: auto;
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+        }
+
+        img {
+            width: 300px;
+            border-radius: 10px;
+            margin: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        img:hover {
+            transform: scale(1.03);
+            filter: brightness(90%);
+        }
+
+        /* Estilo para los párrafos para que el cambio de color sea suave */
+        p {
+            transition: color 0.5s ease;
+        }
+
+        a {
+            text-decoration: none;
+            color: white;
+            background: #2c7be5;
+            padding: 10px 15px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        #info {
+            display: none; 
+            background: #f0f4f8;
+            width: 80%;
+            margin: 20px auto;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #2c7be5; 
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+    </style>
+
+    <script>
+        function mostrarInfo(texto, color) {
+            // 1. Mostrar y dar color al cuadro de info
+            var cuadro = document.getElementById("info");
+            cuadro.style.display = "block"; 
+            cuadro.innerHTML = texto;       
+            cuadro.style.color = color;
+            cuadro.style.borderLeftColor = color; 
+
+            // 2. CAMBIO NUEVO: Cambiar el color de todos los textos <p>
+            var parrafos = document.querySelectorAll(".contenido p");
+            parrafos.forEach(function(p) {
+                p.style.color = color;
+            });
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>ENTRENAMIENTO</h1>
+    </header>
+
+    <div class="contenido">
+        <a href="deportes.html">Ir a la página anterior</a><br><br>
+
+        <h2>Mi deportes</h2>
+        <!-- Al hacer clic, pasa el texto y el color verde -->
+        <img src="descarga.jpg" onclick="mostrarInfo('El entrenamiento constante es la clave para mejorar mis habilidades deportivas cada día.', '#28a745')">
+
+        <p>
+            Soy un estudiante de preparatoria que todos los días asisto a clases para aprender cosas nuevas.
+        </p>
+
+        <h2>Entrenamiento</h2>
+        <!-- Al hacer clic, pasa el texto y el color naranja -->
+        <img src="hola.jpg" onclick="mostrarInfo('Me esfuerzo en cada sesión de entrenamiento para alcanzar mis metas y mantenerme saludable.', '#e67e22')">
+
+        <p>
+            En la preparatoria estudio materias como matemáticas, informática, etc.
+        </p>
+
+        <div id="info"></div>
+    </div>
+</body>
+</html>

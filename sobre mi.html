@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sobre mí</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:0;
+    text-align:center;
+    
+    /* --- FONDO ANIMADO --- */
+    background: url('R.jpg') no-repeat;
+    background-size: 120% 120%; /* Aumentamos el tamaño para que pueda moverse */
+    background-attachment: fixed;
+    animation: movimientoFondo 15s ease-in-out infinite alternate;
+}
+
+/* Animación de paneo suave */
+@keyframes movimientoFondo {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+header{
+    background:rgba(44,123,229,0.8);
+    color:white;
+    padding:25px;
+}
+
+.contenido{
+    background:rgba(255,255,255,0.9);
+    width:70%;
+    margin:auto;
+    margin-top:30px;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0px 4px 10px rgba(0,0,0,0.3);
+    color:black;
+}
+
+img{
+    width:300px;
+    border-radius:10px;
+    margin:15px;
+    cursor:pointer;
+    transition: 0.4s ease; /* Transición más suave */
+}
+
+img:hover{
+    transform:scale(1.05);
+}
+
+/* --- CAMBIO DE COLOR DE TEXTO --- */
+p {
+    transition: color 0.5s ease;
+}
+
+a{
+    text-decoration:none;
+    color:white;
+    background:#2c7be5;
+    padding:10px 15px;
+    border-radius:5px;
+}
+
+a:hover{
+    background:#1a5bbf;
+}
+
+#info{
+    display:none;
+    background:#ffffff;
+    width:60%;
+    margin:auto;
+    margin-top:20px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0px 4px 10px rgba(0,0,0,0.4);
+    font-size:18px;
+    transition: all 0.5s ease;
+}
+</style>
+
+<script>
+// He añadido el parámetro 'color' para que el texto también cambie al presionar
+function mostrarInfo(texto, color){
+    var cuadro = document.getElementById("info");
+    cuadro.style.display="block";
+    cuadro.innerHTML=texto;
+    cuadro.style.borderTop = "5px solid " + color; // Un detalle estético
+    
+    // Cambia el color de todos los párrafos de la página
+    var parrafos = document.querySelectorAll("p");
+    parrafos.forEach(function(p) {
+        p.style.color = color;
+    });
+}
+</script>
+
+</head>
+
+<body>
+
+<header>
+    <h1>SOBRE MI</h1>
+</header>
+
+<div class="contenido">
+
+    <a href="deportes.html">Ir a la página anterior</a><br><br>
+
+    <h2>Mis deportes</h2>
+
+    <!-- He añadido colores específicos para cada deporte -->
+    <img src="arc.jpg" onclick="mostrarInfo('Me gusta practicar deportes porque me mantienen activo, saludable y feliz.', '#2c7be5')">
+
+    <p>
+        Soy un estudiante de preparatoria que todos los días asisto a clases para aprender cosas nuevas.
+    </p>
+
+    <h2>Basquetbol</h2>
+
+    <img src="23.jpg" onclick="mostrarInfo('El basquetbol es uno de mis deportes favoritos. Me gusta jugar con mis amigos y encestar.', '#e67e22')">
+
+    <p>
+        En la preparatoria estudio materias como matemáticas, informática, etc.
+    </p>
+
+    <p>
+        También realizo tareas, trabajos en equipo y proyectos escolares.
+    </p>
+
+    <div id="info"></div>
+
+</div>
+
+</body>
+</html>

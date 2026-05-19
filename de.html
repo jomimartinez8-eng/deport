@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>DEPORTES</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            overflow-x: hidden; /* Evita barras de scroll horizontales por el movimiento */
+            
+            /* --- CONFIGURACIÓN DEL FONDO --- */
+            /* 1. Cambia 'tu-imagen.jpg' por el nombre real de tu foto */
+            background: url('tu-imagen.jpg') no-repeat center center fixed;
+            
+            /* 2. El tamaño debe ser mayor al 100% para que al moverse no se vea el borde */
+            background-size: 115% 115%; 
+            
+            /* 3. Animación: 20 segundos, suave, infinita y de ida y vuelta */
+            animation: movimientoLento 20s ease-in-out infinite alternate;
+            
+            background-color: #111; /* Color por si la imagen no carga */
+        }
+
+        /* Definición del movimiento del fondo (Efecto Paneo) */
+        @keyframes movimientoLento {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 50% 50%; }
+            100% { background-position: 100% 100%; }
+        }
+
+        header {
+            background: rgba(44, 123, 229, 0.85); 
+            color: white;
+            padding: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .contenido {
+            background: rgba(255, 255, 255, 0.92); /* Blanco casi sólido para legibilidad */
+            width: 75%;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.5);
+            color: #333;
+        }
+
+        img {
+            width: 300px;
+            height: auto;
+            border-radius: 12px;
+            margin: 15px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        img:hover {
+            transform: scale(1.08) rotate(2deg); /* Un pequeño giro al pasar el mouse */
+            filter: brightness(1.1);
+        }
+
+        a {
+            text-decoration: none;
+            color: white;
+            background: #2c7be5;
+            padding: 12px 20px;
+            border-radius: 8px;
+            display: inline-block;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            background: #1a5bbf;
+            transform: translateY(-2px);
+        }
+
+        #info {
+            display: none;
+            background: #2c7be5;
+            color: white;
+            width: 90%;
+            margin: 25px auto;
+            padding: 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            animation: aparecer 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+
+    <script>
+        function mostrarMensaje(texto) {
+            const cuadro = document.getElementById("info");
+            cuadro.style.display = "block";
+            cuadro.innerHTML = texto;
+            
+            // Efecto de scroll suave hacia el mensaje
+            cuadro.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+</head>
+<body>
+
+<header>
+    <h1>MIS DEPORTES Y ESTUDIOS</h1>
+</header>
+
+<div class="contenido">
+
+    <a href="deportes.html">← Volver</a><br><br>
+
+    <h2>Pasión por el Deporte</h2>
+
+    <img src="agenda.jpg" alt="Agenda deportiva" onclick="mostrarMensaje('Organizar mi agenda deportiva me ayuda a rendir mejor en mis entrenamientos.')">
+
+    <p>
+        Soy un estudiante de preparatoria que todos los días asisto a clases 
+        para aprender cosas nuevas. El deporte es el motor que me mantiene enfocado.
+    </p>
+
+    <h2>Formación Académica</h2>
+
+    <img src="16.jpg" alt="Estudios" onclick="mostrarMensaje('Las materias que estudio complementan mi disciplina en el deporte.')">
+
+    <p>
+        En la preparatoria estudio materias como matemáticas e informática. Cada una me ayuda a prepararme para el futuro con disciplina.
+    </p>
+
+    <div id="info"></div>
+
+</div>
+
+</body>
+</html>
